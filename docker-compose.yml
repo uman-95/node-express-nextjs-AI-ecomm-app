@@ -1,0 +1,28 @@
+services:
+
+  mongodb:
+    image: mongo:8
+    container_name: ecommerce-mongodb
+    restart: unless-stopped
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongodb_data:/data/db
+
+  redis:
+    image: redis:8
+    container_name: ecommerce-redis
+    restart: unless-stopped
+    ports:
+      - "6380:6379"
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: ecommerce-rabbitmq
+    restart: unless-stopped
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+volumes:
+  mongodb_data:
